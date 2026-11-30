@@ -59,6 +59,7 @@ import FounderRoute from './components/auth/FounderRoute';
 import FounderDashboardRoute from './components/auth/FounderDashboardRoute';
 import FeatureRoute from './components/auth/FeatureRoute';
 import ProtectedRouteSkeleton from './components/auth/ProtectedRouteSkeleton';
+import MetaPixelTracker from './components/MetaPixelTracker';
 
 const withProtectedSuspense = (element: React.ReactNode) => (
   <Suspense fallback={<ProtectedRouteSkeleton />}>{element}</Suspense>
@@ -72,6 +73,8 @@ function App() {
   }, [initAuth]);
 
   return (
+    <>
+    <MetaPixelTracker />
     <AnimatePresence mode="wait">
       <Routes>
         <Route path="/" element={<MainLayout />}>
@@ -149,6 +152,7 @@ function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </AnimatePresence>
+    </>
   );
 }
 
