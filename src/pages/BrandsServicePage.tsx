@@ -3,7 +3,8 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, ClipboardCheck, FileSearch, Search, ShieldCheck } from 'lucide-react';
 import type { ServiceCatalogItem } from '../data/serviceCatalog';
-import BlackFridaySeal from '../bf-2026/BlackFridaySeal';
+// Black Friday (reutilizar na próxima campanha):
+// import BlackFridaySeal from '../bf-2026/BlackFridaySeal';
 
 const BrandsServicePage = ({ service }: { service: ServiceCatalogItem }) => {
   const processIcons = [Search, ClipboardCheck, FileSearch];
@@ -30,10 +31,13 @@ const BrandsServicePage = ({ service }: { service: ServiceCatalogItem }) => {
               </motion.div>
 
               <motion.aside initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="rounded-2xl border border-[#FFF200]/35 bg-gray-900/85 p-7 backdrop-blur-md sm:p-9">
-                <div className="flex items-center justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF200] text-black"><ShieldCheck className="h-6 w-6" /></span><BlackFridaySeal className="h-16 w-auto sm:h-20" /></div>
+                <div className="flex items-center justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF200] text-black"><ShieldCheck className="h-6 w-6" /></span>{/* Black Friday (reutilizar na próxima campanha): <BlackFridaySeal className="h-16 w-auto sm:h-20" /> */}</div>
+                {/* Black Friday (reutilizar na próxima campanha):
                 <p className="mt-8 text-sm text-white/40 line-through">De R$ 425,00</p>
                 <p className="mt-1 text-5xl font-black text-[#FFF200]">R$ 212,50</p>
                 <p className="mt-2 text-xs font-black uppercase tracking-wider text-[#FFF200]">50% OFF · Black Friday</p>
+                */}
+                <p className="mt-8 text-5xl font-black text-[#FFF200]">R$ 425,00</p>
                 <p className="mt-2 text-sm font-semibold text-white/70">Honorários do serviço</p>
                 <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-relaxed text-white/50">A taxa oficial do INPI é cobrada separadamente e varia conforme o enquadramento do solicitante.</p>
               </motion.aside>

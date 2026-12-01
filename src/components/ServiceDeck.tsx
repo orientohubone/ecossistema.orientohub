@@ -3,11 +3,13 @@ import type { CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, MoveUpRight } from 'lucide-react';
 import { serviceCatalog } from '../data/serviceCatalog';
-import BlackFridaySeal from '../bf-2026/BlackFridaySeal';
+// Black Friday (reutilizar na próxima campanha):
+// import BlackFridaySeal from '../bf-2026/BlackFridaySeal';
 import './ServiceDeck.css';
 
 const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-const blackFridayExcluded = new Set(['estrategia', 'inovacao', 'marketing', 'dominio', 'design']);
+// Black Friday (reutilizar na próxima campanha):
+// const blackFridayExcluded = new Set(['estrategia', 'inovacao', 'marketing', 'dominio', 'design']);
 
 export default function ServiceDeck() {
   const [active, setActive] = useState(0);
@@ -97,7 +99,9 @@ export default function ServiceDeck() {
         const cardClass = position === 0 ? 'is-active' : position === -1 ? 'is-before' : position === 1 ? 'is-after' : position === -2 ? 'is-far-before' : position === 2 ? 'is-far-after' : '';
         const price = service.pricing;
         const value = price?.fixed ?? price?.promotional ?? price?.startingAt;
-        const hasBlackFridayOffer = !blackFridayExcluded.has(service.slug) && value !== undefined;
+        // Black Friday (reutilizar na próxima campanha):
+        // const hasBlackFridayOffer = !blackFridayExcluded.has(service.slug) && value !== undefined;
+        const hasBlackFridayOffer = false;
         const originalValue = hasBlackFridayOffer ? price?.original ?? value : undefined;
         const discountedValue = originalValue === undefined ? value : originalValue / 2;
         return <article key={service.slug} role="group" aria-roledescription="slide" aria-label={`${index + 1} de ${serviceCatalog.length}: ${service.title}`} aria-hidden={active !== index} aria-busy={opening === service.slug} className={`service-metal-card ${cardClass} ${opening === service.slug ? 'is-opening' : ''}`} onAnimationEnd={event => {
@@ -115,7 +119,7 @@ export default function ServiceDeck() {
               {!hasBlackFridayOffer && price?.original !== undefined && price.promotional !== undefined && <span className="mt-1 block text-sm text-white/50 line-through">{money(price.original)}</span>}
               <div className="-mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <p className="text-2xl font-bold">{price?.customText ?? (discountedValue !== undefined ? money(discountedValue) : 'Escopo personalizado')}<span className="text-sm font-normal text-white/65">{price?.suffix}</span></p>
-                {hasBlackFridayOffer && <BlackFridaySeal className="h-12 w-auto shrink-0" />}
+                {/* Black Friday (reutilizar na próxima campanha): {hasBlackFridayOffer && <BlackFridaySeal className="h-12 w-auto shrink-0" />} */}
               </div>
               {price?.alternative && <p className="mt-2 text-xs text-white/65">{price.alternative.label}: {hasBlackFridayOffer ? <><span className="mr-1 line-through opacity-60">{money(price.alternative.value)}</span>{money(price.alternative.value / 2)}</> : money(price.alternative.value)}</p>}
               {price?.note && <p className="mt-2 text-xs leading-relaxed text-white/60">{price.note}</p>}

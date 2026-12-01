@@ -6,7 +6,8 @@ import type { ServiceCatalogItem } from '../data/serviceCatalog';
 import MercadoLibre from '@thesvg/react/mercado-libre';
 import { siGoogle, siInstagram, siMeta, siShopee, siTiktok } from 'simple-icons';
 import type { SimpleIcon } from 'simple-icons';
-import BlackFridaySeal from '../bf-2026/BlackFridaySeal';
+// Black Friday (reutilizar na próxima campanha):
+// import BlackFridaySeal from '../bf-2026/BlackFridaySeal';
 import trayLogo from '../assets/tray-logo-branca.svg';
 import nuvemshopLogo from '../assets/nuvemshop-logo-branca.png';
 
@@ -71,11 +72,14 @@ const EcommerceServicePage = ({ service }: { service: ServiceCatalogItem }) => {
               </motion.div>
 
               <motion.aside initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="rounded-2xl border border-[#FFF200]/35 bg-gray-900/85 p-7 backdrop-blur-md sm:p-9">
-                <div className="flex items-center justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF200] text-black"><ShoppingCart className="h-6 w-6" /></span><BlackFridaySeal className="h-16 w-auto sm:h-20" /></div>
+                <div className="flex items-center justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF200] text-black"><ShoppingCart className="h-6 w-6" /></span>{/* Black Friday (reutilizar na próxima campanha): <BlackFridaySeal className="h-16 w-auto sm:h-20" /> */}</div>
                 <p className="mt-8 text-xs font-black uppercase tracking-[0.2em] text-[#FFF200]">Implantação a partir de</p>
+                {/* Black Friday (reutilizar na próxima campanha):
                 <p className="mt-2 text-sm text-white/40 line-through">De R$ 849,00</p>
                 <p className="mt-1 text-5xl font-black text-[#FFF200]">R$ 424,50</p>
                 <p className="mt-2 text-xs font-black uppercase tracking-wider text-[#FFF200]">50% OFF · Black Friday</p>
+                */}
+                <p className="mt-2 text-5xl font-black text-[#FFF200]">R$ 849,00</p>
                 <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-relaxed text-white/50">O valor varia conforme catálogo, plataforma, integrações e regras da operação. Mensalidade da plataforma, tarifas de pagamento e gestão recorrente não estão incluídas.</p>
               </motion.aside>
             </div>

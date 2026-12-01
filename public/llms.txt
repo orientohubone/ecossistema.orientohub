@@ -48,7 +48,7 @@ Para uma visão detalhada de serviços, escopos, preços e conteúdo de referên
 
 ## Políticas e Regulamentos
 
-- [Regulamento Black Friday 2026](https://orientohub.com.br/regulamento-black-friday)
+<!-- Black Friday (reutilizar na próxima campanha): - [Regulamento Black Friday 2026](https://orientohub.com.br/regulamento-black-friday) -->
 - [Termos de Serviço](https://orientohub.com.br/termos)
 - [Política de Privacidade](https://orientohub.com.br/privacidade)
 - [Política de Cookies](https://orientohub.com.br/cookies)

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Menu, X, Sparkles, GraduationCap, ChevronDown, Layout, Info, MessageCircle, Layers, Briefcase, Monitor, Handshake, Compass, Share2, Building2, Newspaper, BookOpen, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useAuthStore } from '../../stores/authStore';
-import blackFridayMarqueeArt from '../../bf-2026/faixa-black-friday-recortada.png';
+// Black Friday (reutilizar na próxima campanha):
+// import blackFridayMarqueeArt from '../../bf-2026/faixa-black-friday-recortada.png';
 
 const applyTheme = (isDark: boolean) => {
   document.documentElement.classList.add('[&_*]:transition-colors', '[&_*]:duration-200');
@@ -22,6 +23,7 @@ const applyTheme = (isDark: boolean) => {
   }, 220);
 };
 
+/* Black Friday (reutilizar na próxima campanha):
 const HeaderBlackFridayMarquee = () => {
   const reduceMotion = useReducedMotion();
   const items = Array.from({ length: 4 }, (_, index) => (
@@ -50,6 +52,7 @@ const HeaderBlackFridayMarquee = () => {
     </div>
   );
 };
+*/
 
 const Header = () => {
   const { t, i18n } = useTranslation();
@@ -121,7 +124,7 @@ const Header = () => {
 
   return (
     <>
-      <HeaderBlackFridayMarquee />
+      {/* Black Friday (reutilizar na próxima campanha): <HeaderBlackFridayMarquee /> */}
       
       <header className="sticky top-3 z-50 bg-transparent">
         <div className="container-custom">
