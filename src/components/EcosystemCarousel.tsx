@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type CSSProperties } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 
 export type EcosystemCard = {
   title: string
@@ -51,8 +52,8 @@ export default function EcosystemCarousel({
       </header>
 
       <div className="ecosystem-controls" aria-label="Navegação dos cards">
-        <button type="button" onClick={previous} aria-label="Card anterior">←</button>
-        <button type="button" onClick={next} aria-label="Próximo card">→</button>
+        <button type="button" onClick={previous} aria-label="Card anterior"><ArrowLeft aria-hidden="true" /></button>
+        <button type="button" onClick={next} aria-label="Próximo card"><ArrowRight aria-hidden="true" /></button>
       </div>
 
       <div className="ecosystem-stage" aria-label="Áreas do ecossistema">
@@ -76,7 +77,7 @@ export default function EcosystemCarousel({
               <span className="ecosystem-card-image" aria-hidden="true" style={{ backgroundImage: `linear-gradient(180deg, rgba(12,18,28,.14) 2%, rgba(12,18,28,.42) 43%, rgba(12,18,28,.96) 100%), url(${JSON.stringify(item.image || image)})` }} />
               <span className="ecosystem-card-inner">
                 <span className="ecosystem-card-top">
-                  <span className="ecosystem-card-arrow" aria-hidden="true">↗</span>
+                  <span className="ecosystem-card-arrow" aria-hidden="true"><ArrowUpRight /></span>
                 </span>
                 <span>
                   <span className="ecosystem-card-number">{String(index + 1).padStart(2, '0')}</span>
@@ -94,7 +95,7 @@ export default function EcosystemCarousel({
           <span className="ecosystem-detail-label">Conheça o ecossistema</span>
           <h3>{items[active].title}</h3>
           <p>{items[active].description}</p>
-          <a className="ecosystem-detail-link" href="/ecossistema">Acessar página do ecossistema <span aria-hidden="true">↗</span></a>
+          <a className="ecosystem-detail-link" href="/ecossistema">Acessar página do ecossistema <ArrowUpRight aria-hidden="true" /></a>
         </div>
         <span className="ecosystem-count"><strong>{String(active + 1).padStart(2, '0')}</strong> / 04</span>
       </div>
@@ -112,7 +113,8 @@ const styles = `
 .ecosystem-intro h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em;line-height:1.04;margin:23px 0 14px;text-wrap:balance}
 .ecosystem-intro p{font-size:16px;line-height:1.55;color:var(--eco-muted);max-width:540px;margin:0 auto;text-wrap:pretty}
 .ecosystem-controls{display:flex;justify-content:center;gap:7px;margin-top:25px}
-.ecosystem-controls button{width:43px;height:34px;border:0;border-radius:100px;background:var(--eco-accent);color:var(--eco-bg);font-size:21px;cursor:pointer;line-height:1}
+.ecosystem-controls button{display:grid;width:43px;height:34px;place-items:center;border:0;border-radius:100px;background:var(--eco-accent);color:var(--eco-bg);cursor:pointer}
+.ecosystem-controls button svg{width:18px;height:18px}
 .ecosystem-controls button:hover{filter:brightness(.9)}
 .ecosystem-carousel button:focus-visible{outline:3px solid var(--eco-text);outline-offset:4px}
 .ecosystem-stage{position:relative;height:420px;max-width:1050px;margin:17px auto 0}
@@ -122,7 +124,8 @@ const styles = `
 .ecosystem-card-inner{position:absolute;inset:0;padding:19px;display:flex;flex-direction:column;justify-content:space-between}
 .ecosystem-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .ecosystem-card-number{display:block;margin-bottom:5px;color:var(--eco-accent);font-family:monospace;font-size:11px;font-weight:700;letter-spacing:.14em}
-.ecosystem-card-arrow{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;background:var(--eco-text);color:var(--eco-bg);font-size:18px}
+.ecosystem-card-arrow{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;background:var(--eco-text);color:var(--eco-bg)}
+.ecosystem-card-arrow svg{width:18px;height:18px}
 .ecosystem-card-title{display:block;font-size:28px;letter-spacing:-.04em;font-weight:700}
 .ecosystem-card-tag{display:block;margin-top:6px;color:var(--eco-text);font-size:12px;line-height:1.4;opacity:.8}
 .ecosystem-card[aria-pressed=true]{border-color:var(--eco-accent)}
@@ -133,6 +136,7 @@ const styles = `
 .ecosystem-detail p{margin:0;max-width:590px;color:var(--eco-muted);font-size:14px;line-height:1.5}
 .ecosystem-detail-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--eco-accent);font-size:12px;font-weight:700;text-decoration:none;transition:color .2s,opacity .2s}
 .ecosystem-detail-link:hover{opacity:.78}
+.ecosystem-detail-link svg{width:14px;height:14px}
 .ecosystem-count{color:var(--eco-muted);font-size:12px;white-space:nowrap}
 .ecosystem-count strong{color:var(--eco-text)}
 .ecosystem-footnote{text-align:center;color:var(--eco-muted);font-size:12px;margin:18px 0 0}
