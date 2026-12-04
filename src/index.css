@@ -411,3 +411,84 @@ body.auth-scrollbar-hidden::-webkit-scrollbar {
     will-change: auto;
   }
 }
+
+.redesign-site {
+  --background: #0c121b;
+  --foreground: #dce1e8;
+  --card: #131b26;
+  --muted: #17212d;
+  --muted-foreground: #8994a2;
+  --border: rgb(255 255 255 / 3.5%);
+  --primary-foreground: #0c121b;
+  --orienta: #182c20;
+  --orienta-border: rgb(255 242 0 / 20%);
+  min-height: 100vh;
+  color-scheme: dark;
+  font-family: Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.redesign-site h1,
+.redesign-site h2,
+.redesign-site h3,
+.redesign-site h4 {
+  font-family: Lexend, sans-serif;
+}
+
+.arch-grid {
+  background-image: linear-gradient(to right, rgb(255 255 255 / 4.5%) 1px, transparent 1px);
+  background-size: 120px 100%;
+  background-position: center top;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item[data-direction='left'] { transform: translateX(-22px); }
+.reveal-item[data-direction='right'] { transform: translateX(22px); }
+.reveal-item[data-direction='none'] { transform: none; }
+.reveal-item[data-visible='true'] { opacity: 1; transform: translate3d(0, 0, 0); }
+
+@keyframes redesign-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes redesign-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes redesign-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-marquee { animation: redesign-marquee 34s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+.animate-slow-spin { animation: redesign-spin 22s linear infinite; }
+.animate-hero-rise { opacity: 0; animation: redesign-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-line-drift { animation: redesign-rise 6.5s ease-in-out infinite alternate; }
+.animate-in.fade-in { animation: redesign-fade-in 300ms ease-out both; }
+
+@keyframes redesign-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item,
+  .reveal-item[data-direction='left'],
+  .reveal-item[data-direction='right'],
+  .animate-hero-rise,
+  .animate-line-drift,
+  .animate-slow-spin,
+  .animate-marquee {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+    transition: none;
+  }
+}

@@ -1,40 +1,39 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
 // Layouts
 import MainLayout from './layouts/MainLayout';
-import DashboardLayout from './layouts/DashboardLayout';
+const DashboardLayout = lazy(() => import('./layouts/DashboardLayout'));
 
 // Public Pages
 import HomePage from './pages/HomePage';
-import PlatformaPage from './pages/PlatformaPage';
-import ContactPage from './pages/ContactPage';
-import ManifestoPage from './pages/ManifestoPage';
-import GlossaryPage from './pages/GlossaryPage';
-import AboutPage from './pages/AboutPage';
-import EcosystemPage from './pages/EcosystemPage';
-import ServicesPage from './pages/ServicesCatalogPage';
+const PlatformaPage = lazy(() => import('./pages/PlatformaPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const ManifestoPage = lazy(() => import('./pages/ManifestoPage'));
+const GlossaryPage = lazy(() => import('./pages/GlossaryPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const EcosystemPage = lazy(() => import('./pages/EcosystemPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesCatalogPage'));
 // Black Friday (reutilizar na próxima campanha):
 // import BlackFridayRegulationPage from './pages/BlackFridayRegulationPage';
-import ServiceDetailPage from './pages/ServiceDetailPage';
-import AcademyPage from './pages/AcademyPage';
-import PricingPage from './pages/PricingPage';
-import CheckoutPage from './pages/CheckoutPage';
-import CheckoutSuccessPage from './pages/CheckoutSuccessPage';
-import LoginPage from './pages/LoginPage';
-import SignupPage from './pages/SignupPage';
-import AcademyLoginPage from './pages/AcademyLoginPage';
-import BlogPage from './pages/BlogPage';
-import BlogPostPage from './pages/BlogPostPage';
-import NovidadesPage from './pages/NovidadesPage';
-import TermsPage from './pages/TermsPage';
-import PrivacyPage from './pages/PrivacyPage';
-import CookiesPage from './pages/CookiesPage';
-import SoAPage from './pages/SoAPage';
-import AssetsPage from './pages/AssetsPage';
-import PartnersPage from './pages/PartnersPage';
-import NotFoundPage from './pages/NotFoundPage';
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
+const AcademyPage = lazy(() => import('./pages/AcademyPage'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const CheckoutSuccessPage = lazy(() => import('./pages/CheckoutSuccessPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const SignupPage = lazy(() => import('./pages/SignupPage'));
+const AcademyLoginPage = lazy(() => import('./pages/AcademyLoginPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const NovidadesPage = lazy(() => import('./pages/NovidadesPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const CookiesPage = lazy(() => import('./pages/CookiesPage'));
+const SoAPage = lazy(() => import('./pages/SoAPage'));
+const AssetsPage = lazy(() => import('./pages/AssetsPage'));
+const PartnersPage = lazy(() => import('./pages/PartnersPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // Protected Pages
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
@@ -54,11 +53,10 @@ const TasksPage = lazy(() => import('./pages/TasksPage'));
 const FounderDashboardPage = lazy(() => import('./pages/FounderDashboardPage'));
 
 // Auth
-import { useAuthStore } from './stores/authStore';
-import ProtectedRoute from './components/auth/ProtectedRoute';
-import FounderRoute from './components/auth/FounderRoute';
-import FounderDashboardRoute from './components/auth/FounderDashboardRoute';
-import FeatureRoute from './components/auth/FeatureRoute';
+const ProtectedRoute = lazy(() => import('./components/auth/ProtectedRoute'));
+const FounderRoute = lazy(() => import('./components/auth/FounderRoute'));
+const FounderDashboardRoute = lazy(() => import('./components/auth/FounderDashboardRoute'));
+const FeatureRoute = lazy(() => import('./components/auth/FeatureRoute'));
 import ProtectedRouteSkeleton from './components/auth/ProtectedRouteSkeleton';
 import MetaPixelTracker from './components/MetaPixelTracker';
 
@@ -67,16 +65,25 @@ const withProtectedSuspense = (element: React.ReactNode) => (
 );
 
 function App() {
-  const { initAuth } = useAuthStore();
+  const location = useLocation();
 
   useEffect(() => {
-    initAuth();
-  }, [initAuth]);
+    if (location.pathname === '/') return;
+
+    let active = true;
+    void import('./stores/authStore').then(({ useAuthStore }) => {
+      if (active) void useAuthStore.getState().initAuth();
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [location.pathname]);
 
   return (
     <>
     <MetaPixelTracker />
-    <AnimatePresence mode="wait">
+    <Suspense fallback={<div className="min-h-[40vh] bg-[#101721]" aria-label="Carregando página" />}>
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<HomePage />} />
@@ -152,7 +159,7 @@ function App() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-    </AnimatePresence>
+    </Suspense>
     </>
   );
 }

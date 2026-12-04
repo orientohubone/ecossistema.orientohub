@@ -3,7 +3,7 @@ export default {
   content: [
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
-    './src/**/*.css'  // Added to scan CSS files for class usage
+    './src/**/*.css'
   ],
   darkMode: 'class',
   theme: {
@@ -12,8 +12,17 @@ export default {
         'xs': '475px',
       },
       colors: {
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        card: 'var(--card)',
+        border: 'var(--border)',
+        muted: {
+          DEFAULT: 'var(--muted)',
+          foreground: 'var(--muted-foreground)',
+        },
         primary: {
           DEFAULT: '#FFF200',
+          foreground: 'var(--primary-foreground)',
           50: '#FFFDE6',
           100: '#FFFACC',
           200: '#FFF599',
@@ -28,6 +37,8 @@ export default {
         },
         black: '#000000',
         white: '#FFFFFF',
+        orienta: 'var(--orienta)',
+        'orienta-border': 'var(--orienta-border)',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],

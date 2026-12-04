@@ -1,16 +1,16 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Header from '../components/layout/Header';
-import Footer from '../components/layout/Footer';
-import ContactFab from '../components/layout/ContactFab';
-import { motion } from 'framer-motion';
+import { HomeFooter } from '../components/home/HomeFooter';
+
+const Footer = lazy(() => import('../components/layout/Footer'));
+const ContactFab = lazy(() => import('../components/layout/ContactFab'));
 // Black Friday (reutilizar na próxima campanha):
 // import BlackFridayBanner from '../bf-2026/BlackFridayBanner';
 
 const MainLayout = () => {
   const location = useLocation();
   const slimScrollRoutes = new Set([
-    '/',
     '/sobre',
     '/manifesto',
     '/ecossistema',
@@ -18,6 +18,7 @@ const MainLayout = () => {
     '/blog',
     '/glossario',
   ]);
+  const isHomePage = location.pathname === '/';
   const usesSlimScrollIndicator = slimScrollRoutes.has(location.pathname);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrollIndicatorVisible, setIsScrollIndicatorVisible] = useState(false);
@@ -90,37 +91,35 @@ const MainLayout = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <div className="fixed inset-0 bg-gradient-to-br from-black via-gray-900 to-black -z-50" />
+      <div className={`fixed inset-0 -z-50 ${isHomePage ? 'bg-[#0c121b]' : 'bg-gradient-to-br from-black via-gray-900 to-black'}`} />
       {/* Black Friday (reutilizar na próxima campanha): <BlackFridayBanner /> */}
       <Header />
       {usesSlimScrollIndicator && (
         <div className="pointer-events-none fixed right-0 top-24 bottom-0 z-40 hidden md:flex items-center">
           <div className="relative h-full w-[4px] rounded-full bg-transparent">
-            <motion.div
+            <div
               className="absolute left-0 w-[4px] rounded-full bg-primary-500 shadow-[0_0_10px_rgba(255,215,0,0.45)]"
               style={{
                 height: '72px',
                 top: `clamp(0px, calc(${scrollProgress * 100}% - 36px), calc(100% - 72px))`,
-              }}
-              animate={{
                 opacity: isScrollIndicatorVisible ? 0.9 : 0,
+                transition: 'opacity 220ms ease-out',
               }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
             />
           </div>
         </div>
       )}
-      <motion.main 
-        className="flex-grow"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 20 }}
-        transition={{ duration: 0.3 }}
-      >
+      <main className="flex-grow">
         <Outlet />
-      </motion.main>
-      <Footer />
-      <ContactFab />
+      </main>
+      {isHomePage ? (
+        <HomeFooter />
+      ) : (
+        <Suspense fallback={null}>
+          <Footer />
+          <ContactFab />
+        </Suspense>
+      )}
     </div>
   );
 };
